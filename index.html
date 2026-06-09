@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description"
+        content="Luxury interior design firm creating timeless, elegant spaces. Award-winning studio specializing in residential and commercial projects with a focus on bespoke details.">
+    <meta name="keywords"
+        content="interior design, luxury interiors, home decor, office design, bespoke furniture, space planning, Miami design firm">
+    <meta name="author" content="Elysian Interiors">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.elysianinteriors.com">
+    <title>Elysian Interiors | Luxury Interior Design Firm</title>
+    <!-- Tailwind CSS + Google Fonts + Font Awesome -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Custom smooth scroll & subtle animations — enhances WordPress-like feel */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .font-serif-alt {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(107deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.2) 100%);
+        }
+
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-img {
+            transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .group:hover .card-img {
+            transform: scale(1.05);
+        }
+
+        .lazy-bg {
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* wordpress style focus ring */
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid #c7a55b;
+            outline-offset: 2px;
+            border-radius: 2px;
+        }
+
+        /* custom container for better seo readability */
+        .seo-text {
+            text-rendering: optimizeLegibility;
+        }
+    </style>
+</head>
+
+<body class="bg-white text-gray-800 antialiased">
+
+    <!-- ========== HEADER (Sticky & transparent on scroll -> solid after) ========== -->
+    <header id="header"
+        class="fixed w-full z-50 transition-all duration-300 bg-white/95 backdrop-blur-sm shadow-sm py-3 md:py-4">
+        <div class="container mx-auto px-6 lg:px-12 flex justify-between items-center">
+            <!-- Logo with h1 for SEO (only on homepage, but we treat as main brand) -->
+            <div class="flex items-center">
+                <a href="#"
+                    class="text-2xl md:text-3xl font-serif-alt font-semibold tracking-wide text-gray-800 hover:text-amber-700 transition">
+                    ELYSIAN<span class="text-amber-600">.</span>
+                </a>
+                <span class="sr-only">Elysian Interiors - Interior Design Firm</span>
+            </div>
+
+            <!-- Desktop Navigation (SEO friendly with descriptive links) -->
+            <nav class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#home" class="hover:text-amber-600 transition">Home</a>
+                <a href="#portfolio" class="hover:text-amber-600 transition">Portfolio</a>
+                <a href="#services" class="hover:text-amber-600 transition">Services</a>
+                <a href="#about" class="hover:text-amber-600 transition">Studio</a>
+                <a href="#contact" class="hover:text-amber-600 transition">Contact</a>
+            </nav>
+
+            <!-- CTA Button -->
+            <div class="hidden md:block">
+                <a href="#contact"
+                    class="px-5 py-2 border border-amber-600 text-amber-700 rounded-full text-sm font-medium hover:bg-amber-600 hover:text-white transition duration-300">Inquire
+                    →</a>
+            </div>
+
+            <!-- Mobile menu button -->
+            <button id="menuBtn" class="md:hidden text-2xl text-gray-700 focus:outline-none" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation (off-canvas style simple toggle) -->
+        <div id="mobileMenu"
+            class="fixed top-0 left-0 w-full h-screen bg-white/95 backdrop-blur-md z-40 transform -translate-x-full transition-transform duration-300 md:hidden">
+            <div class="flex justify-end p-6">
+                <button id="closeMenu" class="text-2xl" aria-label="Close menu">&times;</button>
+            </div>
+            <nav class="flex flex-col items-center gap-8 text-lg font-medium mt-16">
+                <a href="#home" class="hover:text-amber-600">Home</a>
+                <a href="#portfolio" class="hover:text-amber-600">Portfolio</a>
+                <a href="#services" class="hover:text-amber-600">Services</a>
+                <a href="#about" class="hover:text-amber-600">Studio</a>
+                <a href="#contact" class="hover:text-amber-600">Contact</a>
+                <a href="#contact" class="mt-4 px-8 py-2 bg-amber-600 text-white rounded-full">Get a quote</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ========== HERO SECTION (Home) ========== -->
+        <section id="home" class="relative min-h-screen flex items-center justify-center bg-black/20 overflow-hidden">
+            <!-- Background Image with overlay for text contrast -->
+            <div class="absolute inset-0 w-full h-full bg-cover bg-center z-0"
+                style="background-image: url('https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1600'); background-position: 30% 20%;">
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-black/20 to-black/50 z-10"></div>
+
+            <div class="relative z-20 text-center text-white px-6 max-w-4xl mx-auto">
+                <span class="inline-block text-amber-300 tracking-widest text-sm uppercase mb-4 font-light">since
+                    2012</span>
+                <h1
+                    class="font-serif-alt text-5xl md:text-7xl lg:text-8xl font-bold leading-tight tracking-tight drop-shadow-lg">
+                    Art of Living<br>Redefined</h1>
+                <p class="mt-6 text-lg md:text-xl text-gray-100 max-w-2xl mx-auto font-light">Full-service interior
+                    architecture & design. Timeless, bespoke environments for modern lifestyles.</p>
+                <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#portfolio"
+                        class="px-8 py-3 bg-amber-600 hover:bg-amber-700 text-white rounded-full font-semibold transition shadow-lg">View
+                        Portfolio</a>
+                    <a href="#contact"
+                        class="px-8 py-3 bg-transparent border-2 border-white hover:bg-white hover:text-gray-900 rounded-full font-semibold transition">Book
+                        Consultation</a>
+                </div>
+            </div>
+            <div class="absolute bottom-8 left-0 right-0 text-center z-20 animate-bounce">
+                <a href="#portfolio" aria-label="Scroll down" class="text-white text-2xl"><i
+                        class="fas fa-chevron-down"></i></a>
+            </div>
+        </section>
+
+        <!-- ========== TRUST / SEO RICH SNIPPET (clients & stats) ========== -->
+        <div class="bg-gray-50 border-y border-gray-100 py-6">
+            <div class="container mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div><span class="block text-3xl font-serif-alt font-bold text-amber-700">150+</span><span
+                        class="text-gray-500 text-sm uppercase tracking-wide">Projects</span></div>
+                <div><span class="block text-3xl font-serif-alt font-bold text-amber-700">12</span><span
+                        class="text-gray-500 text-sm uppercase tracking-wide">Design Awards</span></div>
+                <div><span class="block text-3xl font-serif-alt font-bold text-amber-700">45+</span><span
+                        class="text-gray-500 text-sm uppercase tracking-wide">Happy Clients</span></div>
+                <div><span class="block text-3xl font-serif-alt font-bold text-amber-700">6</span><span
+                        class="text-gray-500 text-sm uppercase tracking-wide">Countries</span></div>
+            </div>
+        </div>
+
+        <!-- ========== PORTFOLIO SECTION (Grid with hover effect) ========== -->
+        <section id="portfolio" class="py-20 md:py-28 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-amber-600 text-sm font-semibold tracking-wider uppercase">Curated spaces</span>
+                    <h2 class="font-serif-alt text-4xl md:text-5xl mt-2 mb-5 text-gray-800">Signature Portfolio</h2>
+                    <div class="w-20 h-0.5 bg-amber-400 mx-auto mb-6"></div>
+                    <p class="text-gray-500">Residential, hospitality & commercial interiors — each project tells a
+                        unique story of elegance and functionality.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- project 1 -->
+                    <div class="group relative overflow-hidden rounded-xl shadow-md hover-lift cursor-pointer">
+                        <div class="aspect-w-4 aspect-h-3 overflow-hidden">
+                            <img src="https://images.pexels.com/photos/1029599/pexels-photo-1029599.jpeg?auto=compress&cs=tinysrgb&w=800"
+                                alt="Modern minimal living room interior design"
+                                class="card-img w-full h-80 object-cover transition duration-700">
+                        </div>
+                        <div class="p-5 bg-white">
+                            <h3 class="text-xl font-semibold">Minimalist Haven</h3>
+                            <p class="text-gray-500 text-sm mt-1">Miami Beach Residence</p>
+                        </div>
+                    </div>
+                    <!-- project 2 -->
+                    <div class="group relative overflow-hidden rounded-xl shadow-md hover-lift cursor-pointer">
+                        <div class="aspect-w-4 aspect-h-3 overflow-hidden">
+                            <img src="https://images.pexels.com/photos/1038002/pexels-photo-1038002.jpeg?auto=compress&cs=tinysrgb&w=800"
+                                alt="Luxury dining room with golden accents"
+                                class="card-img w-full h-80 object-cover transition duration-700">
+                        </div>
+                        <div class="p-5 bg-white">
+                            <h3 class="text-xl font-semibold">Golden Hour Dining</h3>
+                            <p class="text-gray-500 text-sm mt-1">Penthouse, NYC</p>
+                        </div>
+                    </div>
+                    <!-- project 3 -->
+                    <div class="group relative overflow-hidden rounded-xl shadow-md hover-lift cursor-pointer">
+                        <div class="aspect-w-4 aspect-h-3 overflow-hidden">
+                            <img src="https://images.pexels.com/photos/2765342/pexels-photo-2765342.jpeg?auto=compress&cs=tinysrgb&w=800"
+                                alt="Coastal inspired bedroom design"
+                                class="card-img w-full h-80 object-cover transition duration-700">
+                        </div>
+                        <div class="p-5 bg-white">
+                            <h3 class="text-xl font-semibold">Coastal Serenity</h3>
+                            <p class="text-gray-500 text-sm mt-1">Hamptons Retreat</p>
+                        </div>
+                    </div>
+                    <!-- project 4 extra large break optional -->
+                    <div
+                        class="group relative overflow-hidden rounded-xl shadow-md hover-lift cursor-pointer md:col-span-2 lg:col-span-1">
+                        <div class="aspect-w-4 aspect-h-3 overflow-hidden">
+                            <img src="https://images.pexels.com/photos/2092963/pexels-photo-2092963.jpeg?auto=compress&cs=tinysrgb&w=800"
+                                alt="Modern office interior with organic elements"
+                                class="card-img w-full h-80 object-cover">
+                        </div>
+                        <div class="p-5 bg-white">
+                            <h3 class="text-xl font-semibold">The Atelier Office</h3>
+                            <p class="text-gray-500 text-sm mt-1">Creative Headquarters</p>
+                        </div>
+                    </div>
+                    <div class="group relative overflow-hidden rounded-xl shadow-md hover-lift cursor-pointer">
+                        <div class="aspect-w-4 aspect-h-3 overflow-hidden">
+                            <img src="https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=800"
+                                alt="Classic library with fireplace" class="card-img w-full h-80 object-cover">
+                        </div>
+                        <div class="p-5 bg-white">
+                            <h3 class="text-xl font-semibold">Nob Hill Library</h3>
+                            <p class="text-gray-500 text-sm mt-1">San Francisco</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-12">
+                    <a href="#"
+                        class="inline-flex items-center gap-2 text-amber-700 border-b border-amber-300 hover:border-amber-700 font-medium">View
+                        full portfolio <i class="fas fa-arrow-right text-sm"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SERVICES SECTION ========== -->
+        <section id="services" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-amber-600 text-sm uppercase font-semibold tracking-wider">what we offer</span>
+                    <h2 class="font-serif-alt text-4xl md:text-5xl mt-2">Tailored Design Solutions</h2>
+                    <div class="w-20 h-0.5 bg-amber-300 mx-auto my-5"></div>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <div class="bg-white p-8 rounded-2xl shadow-sm text-center hover:shadow-md transition">
+                        <div
+                            class="w-16 h-16 bg-amber-50 rounded-2xl flex items-center justify-center mx-auto mb-5 text-amber-600 text-2xl">
+                            <i class="fas fa-draw-polygon"></i></div>
+                        <h3 class="text-xl font-bold">Full Interior Design</h3>
+                        <p class="text-gray-500 mt-3 leading-relaxed">Concept development, space planning, custom
+                            furniture, lighting, and styling — from schematic design to installation.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-sm text-center hover:shadow-md transition">
+                        <div
+                            class="w-16 h-16 bg-amber-50 rounded-2xl flex items-center justify-center mx-auto mb-5 text-amber-600 text-2xl">
+                            <i class="fas fa-couch"></i></div>
+                        <h3 class="text-xl font-bold">Custom Furnishings</h3>
+                        <p class="text-gray-500 mt-3 leading-relaxed">Bespoke joinery, upholstery, and art curation.
+                            Made-to-measure pieces that reflect your personality.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-sm text-center hover:shadow-md transition">
+                        <div
+                            class="w-16 h-16 bg-amber-50 rounded-2xl flex items-center justify-center mx-auto mb-5 text-amber-600 text-2xl">
+                            <i class="fas fa-building"></i></div>
+                        <h3 class="text-xl font-bold">Commercial & Hospitality</h3>
+                        <p class="text-gray-500 mt-3 leading-relaxed">Hotels, boutiques, office spaces that blend brand
+                            identity with human-centric design.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== ABOUT STUDIO (with SEO narrative) ========== -->
+        <section id="about" class="py-20 md:py-28 bg-white">
+            <div class="container mx-auto px-6 lg:flex lg:items-center lg:gap-16">
+                <div class="lg:w-1/2 mb-10 lg:mb-0">
+                    <img src="https://images.pexels.com/photos/6457579/pexels-photo-6457579.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                        alt="Interior design team working on blueprint"
+                        class="rounded-2xl shadow-xl object-cover w-full h-[450px] object-center">
+                </div>
+                <div class="lg:w-1/2">
+                    <span class="text-amber-600 text-sm font-semibold uppercase tracking-wider">Our Story</span>
+                    <h2 class="font-serif-alt text-4xl md:text-5xl mt-2 mb-5">Where Vision Meets<br>Craftsmanship</h2>
+                    <p class="text-gray-600 leading-relaxed mb-4">Founded by award-winning designer Clara Winslow,
+                        Elysian Interiors has become a beacon of sophisticated, human-centric design. Every space we
+                        touch is a dialogue between architecture, light, and emotion.</p>
+                    <p class="text-gray-600 leading-relaxed mb-6">We believe true luxury lies in bespoke details and a
+                        seamless integration of functionality. From penthouses to boutique hotels, our approach is
+                        holistic, sustainable, and deeply personal.</p>
+                    <div class="flex items-center gap-5">
+                        <div><span class="block text-3xl font-serif-alt font-semibold">A+</span><span
+                                class="text-gray-500">BBB Rating</span></div>
+                        <div><span class="block text-3xl font-serif-alt font-semibold">2024</span><span
+                                class="text-gray-500">Best of Year Finalist</span></div>
+                    </div>
+                    <a href="#contact"
+                        class="inline-block mt-8 px-7 py-3 bg-gray-900 text-white rounded-full hover:bg-amber-800 transition">Meet
+                        the team →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== TESTIMONIALS (social proof + SEO) ========== -->
+        <section class="py-16 bg-amber-50/40">
+            <div class="container mx-auto px-6 text-center">
+                <i class="fas fa-quote-left text-4xl text-amber-400 opacity-50 mb-4"></i>
+                <div class="max-w-3xl mx-auto">
+                    <p class="text-xl md:text-2xl font-serif-alt italic text-gray-700">“Elysian transformed our historic
+                        home into a masterpiece. Their attention to detail and timeless aesthetic exceeded every
+                        expectation.”</p>
+                    <p class="mt-6 font-semibold">— Jonathan & Michelle R., Palm Beach</p>
+                    <div class="flex justify-center gap-1 text-amber-500 mt-3"><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CONTACT & INQUIRY (Lead Gen optimized) ========== -->
+        <section id="contact" class="py-20 bg-white">
+            <div class="container mx-auto px-6 max-w-6xl">
+                <div class="grid md:grid-cols-2 gap-12 items-start">
+                    <div>
+                        <h2 class="font-serif-alt text-4xl md:text-5xl mb-4">Let’s Create<br>Something Beautiful</h2>
+                        <div class="w-16 h-0.5 bg-amber-400 mb-6"></div>
+                        <p class="text-gray-600 mb-8">Ready to elevate your space? Reach out to our design team for a
+                            complimentary initial consultation.</p>
+                        <div class="space-y-5">
+                            <div class="flex items-center gap-3"><i
+                                    class="fas fa-map-marker-alt w-6 text-amber-600"></i><span>410 Central Park West,
+                                    NYC + Miami Studio</span></div>
+                            <div class="flex items-center gap-3"><i
+                                    class="fas fa-phone-alt w-6 text-amber-600"></i><span>+1 (212) 555 0978</span></div>
+                            <div class="flex items-center gap-3"><i
+                                    class="fas fa-envelope w-6 text-amber-600"></i><span>studio@elysianinteriors.com</span>
+                            </div>
+                            <div class="flex gap-5 pt-4 text-2xl text-gray-500"><i
+                                    class="fab fa-instagram hover:text-amber-600 transition cursor-pointer"></i><i
+                                    class="fab fa-pinterest hover:text-amber-600 transition cursor-pointer"></i><i
+                                    class="fab fa-linkedin-in hover:text-amber-600 transition cursor-pointer"></i></div>
+                        </div>
+                    </div>
+                    <!-- Contact Form -->
+                    <form class="bg-gray-50 p-8 rounded-2xl shadow-sm" action="#" method="POST">
+                        <h3 class="text-2xl font-semibold mb-5">Send Inquiry</h3>
+                        <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                            <input type="text" placeholder="Full name *"
+                                class="w-full p-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-amber-300 outline-none">
+                            <input type="email" placeholder="Email address *"
+                                class="w-full p-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-amber-300 outline-none">
+                        </div>
+                        <input type="tel" placeholder="Phone (optional)"
+                            class="w-full p-3 mb-4 border border-gray-200 rounded-lg focus:ring-2 focus:ring-amber-300 outline-none">
+                        <select class="w-full p-3 mb-4 border border-gray-200 rounded-lg bg-white focus:ring-amber-300">
+                            <option>Project type: Residential</option>
+                            <option>Commercial / Office</option>
+                            <option>Hospitality</option>
+                            <option>Other</option>
+                        </select>
+                        <textarea rows="4" placeholder="Tell us about your vision..."
+                            class="w-full p-3 border border-gray-200 rounded-lg focus:ring-amber-300 outline-none mb-5"></textarea>
+                        <button type="submit"
+                            class="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold py-3 rounded-full transition shadow-md">Submit
+                            Request</button>
+                        <p class="text-xs text-gray-400 text-center mt-4">We respect your privacy. No spam ever.</p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== BLOG / INSIGHTS (WordPress style teaser for SEO) ========== -->
+        <section class="py-16 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-10">
+                    <h2 class="font-serif-alt text-3xl md:text-4xl">Design Journal</h2>
+                    <div class="w-12 h-0.5 bg-amber-400 mx-auto mt-3"></div>
+                    <p class="text-gray-500 max-w-xl mx-auto mt-3">Inspiration, trends & behind the scenes</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-xl overflow-hidden shadow-md"><img
+                            src="https://images.pexels.com/photos/4065156/pexels-photo-4065156.jpeg?auto=compress&cs=tinysrgb&w=600"
+                            alt="interior design trends" class="h-48 w-full object-cover">
+                        <div class="p-5"><span class="text-amber-600 text-xs uppercase">trends</span>
+                            <h3 class="font-bold text-lg mt-1">Biophilic Design: Bringing Nature Indoors</h3>
+                            <p class="text-gray-500 text-sm mt-2">How organic textures improve wellbeing and elevate
+                                modern interiors.</p><a href="#"
+                                class="text-sm font-medium text-amber-700 mt-3 inline-block">Read more →</a>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl overflow-hidden shadow-md"><img
+                            src="https://images.pexels.com/photos/4458554/pexels-photo-4458554.jpeg?auto=compress&cs=tinysrgb&w=600"
+                            alt="luxury color palettes" class="h-48 w-full object-cover">
+                        <div class="p-5"><span class="text-amber-600 text-xs uppercase">palette</span>
+                            <h3 class="font-bold text-lg mt-1">Warm Neutrals & Earthy Luxe</h3>
+                            <p class="text-gray-500 text-sm mt-2">The color stories defining 2025 interior architecture.
+                            </p><a href="#" class="text-sm font-medium text-amber-700 mt-3 inline-block">Read more →</a>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl overflow-hidden shadow-md"><img
+                            src="https://images.pexels.com/photos/2079246/pexels-photo-2079246.jpeg?auto=compress&cs=tinysrgb&w=600"
+                            alt="bespoke furniture design" class="h-48 w-full object-cover">
+                        <div class="p-5"><span class="text-amber-600 text-xs uppercase">craftsmanship</span>
+                            <h3 class="font-bold text-lg mt-1">The Art of Custom Millwork</h3>
+                            <p class="text-gray-500 text-sm mt-2">Why bespoke joinery transforms ordinary rooms into
+                                signature spaces.</p><a href="#"
+                                class="text-sm font-medium text-amber-700 mt-3 inline-block">Read more →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========== FOOTER (SEO & WordPress like structured footer) ========== -->
+    <footer class="bg-gray-900 text-gray-300 pt-16 pb-8">
+        <div class="container mx-auto px-6 grid md:grid-cols-4 gap-10">
+            <div><a href="#" class="text-white text-2xl font-serif-alt font-semibold tracking-wide">ELYSIAN<span
+                        class="text-amber-500">.</span></a>
+                <p class="mt-3 text-sm text-gray-400">Luxury interior design firm crafting timeless stories through
+                    space, texture, and light.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4">Explore</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#portfolio" class="hover:text-amber-400">Portfolio</a></li>
+                    <li><a href="#services" class="hover:text-amber-400">Services</a></li>
+                    <li><a href="#about" class="hover:text-amber-400">Our Studio</a></li>
+                    <li><a href="#" class="hover:text-amber-400">Careers</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4">Legal</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-amber-400">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-amber-400">Terms of Service</a></li>
+                    <li><a href="#" class="hover:text-amber-400">Accessibility</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4">Newsletter</h4>
+                <p class="text-sm mb-3">Subscribe for design inspiration</p>
+                <div class="flex"><input type="email" placeholder="Your email"
+                        class="p-2 w-full rounded-l-md bg-gray-800 border-none text-white text-sm"><button
+                        class="bg-amber-600 px-4 rounded-r-md hover:bg-amber-700">→</button></div>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 mt-12 pt-6 text-center text-xs text-gray-500">© 2025 Elysian Interiors —
+            All rights reserved. A multi-award winning interior architecture studio.</div>
+    </footer>
+
+    <!-- Mobile menu toggle script -->
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeMenu = document.getElementById('closeMenu');
+        if (menuBtn) {
+            menuBtn.addEventListener('click', () => mobileMenu.classList.remove('-translate-x-full'));
+            closeMenu.addEventListener('click', () => mobileMenu.classList.add('-translate-x-full'));
+            // close on link click
+            document.querySelectorAll('#mobileMenu a').forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('-translate-x-full')));
+        }
+        // optional header shrink
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 20) header.classList.add('shadow-md', 'bg-white/100'); else header.classList.remove('shadow-md');
+        });
+    </script>
+</body>
+
+</html>
